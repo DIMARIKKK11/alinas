@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>То что я хочу сказать</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            background: linear-gradient(-45deg, #1a6fc4, #23a6d5, #23d5ab, #1a6fc4);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            min-height: 100vh;
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid white;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn:hover {
+            background: white;
+            color: #1a6fc4;
+            transform: translateY(-3px);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .photo-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .photo-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .photo-container {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .photo-card:hover .photo-container img {
+            transform: scale(1.05);
+        }
+
+        .photo-placeholder {
+            height: 250px;
+            background: linear-gradient(45deg, #f0f8ff, #e6f3ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a6fc4;
+            font-size: 4rem;
+        }
+
+        .photo-info {
+            padding: 1.5rem;
+        }
+
+        .photo-info h3 {
+            margin-bottom: 0.5rem;
+            color: #1a6fc4;
+        }
+
+        .photo-info p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .upload-instructions {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 3rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .upload-instructions h2 {
+            color: #1a6fc4;
+            margin-bottom: 1rem;
+        }
+
+        .upload-instructions ol {
+            margin-left: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .upload-instructions code {
+            background: #f0f8ff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>То что я хочу сказать</h1>
+            <a href="index.html" class="back-btn">Вернуться назад</a>
+        </div>
+
+        <div class="gallery">
+            <!-- Фото 1 -->
+            <div class="photo-card">
+                <div class="photo-container">
+                    <!-- ЗАМЕНИТЕ ЭТУ СТРОКУ НА ВАШУ ФОТОГРАФИЮ -->
+                    <img src="image.png" alt="Горный пейзаж">
+                    <!-- 
+                    ДЛЯ ДОБАВЛЕНИЯ СВОЕЙ ФОТОГРАФИИ:
+                    <img src="photos/your-photo1.jpg" alt="Описание фото">
+                    -->
+                </div>
+                <div class="photo-info">
+                    <h3>Моя любимая</h3>
+                    <p>В этот день я был очень рад за тебя, поскольку видел твою улыбку, видел как ты искренне радуешся, это самое лучшее что я видел</p>
+                </div>
+            </div>
+
+            <!-- Фото 2 -->
+            <div class="photo-card">
+                <div class="photo-container">
+                    <!-- ЗАМЕНИТЕ ЭТУ СТРОКУ НА ВАШУ ФОТОГРАФИЮ -->
+                    <img src="Screenshot_72.png" alt="Я и ты">
+                </div>
+                <div class="photo-info">
+                    <h3>Мы</h3>
+                    <p>Если честно я очень жалею, что с тобой боялся чего то, каких то камер, я смотрю на фото и вижу что мы счастливы, надо будет так фоткаться чаще</p>
+                </div>
+            </div>
+
+            <!-- Фото 3 -->
+            <div class="photo-card">
+                <div class="photo-container">
+                    <!-- ЗАМЕНИТЕ ЭТУ СТРОКУ НА ВАШУ ФОТОГРАФИЮ -->
+                    <img src="Screenshot_97.png" alt="Весенние цветы">
+                </div>
+                <div class="photo-info">
+                    <h3>Наша любовь</h3>
+                    <p>Я всегда любил тебя и боялся что ли это показать, думал что я не такой какой то, короче загонялся, но я понимаю что я тебе был нужен такой какой я есть, а не строющий из себя серьезного</p>
+                </div>
+            </div>
+
+            <!-- Фото 4 -->
+            <div class="photo-card">
+                <div class="photo-container">
+                    <!-- ЗАМЕНИТЕ ЭТУ СТРОКУ НА ВАШУ ФОТОГРАФИЮ -->
+                    <img src="Screenshot_98.png" alt="Горный пейзаж">
+                </div>
+                <div class="photo-info">
+                    <h3>А эта фотка мне очень нравится</h3>
+                    <p>Это все так же тот момент когда у нас у обоих замерло сердце, мы наслаждались друг другом, я запомнил этот моемент на всю жизнь</p>
+                </div>
+            </div>
+
+            <!-- Фото 5 -->
+            <div class="photo-card">
+                <div class="photo-container">
+                    <!-- ЗАМЕНИТЕ ЭТУ СТРОКУ НА ВАШУ ФОТОГРАФИЮ -->
+                    <img src="Screenshot_99.png" alt="Уютный вечер">
+                </div>
+                <div class="photo-info">
+                    <h3>Мы на лодочке</h3>
+                    <p>Если честно, когда я смотрю на это фото я плачу, она выглядит осчень романтично и классно, толко мы ничего лишнего, наша любовь</p>
+                </div>
+            </div>
+
+            <!-- Фото 6 -->
+            <div class="photo-card">
+                <div class="photo-container">
+                    <!-- ЗАМЕНИТЕ ЭТУ СТРОКУ НА ВАШУ ФОТОГРАФИЮ -->
+                    <img src="Screenshot_100.png" alt="Творческий процесс">
+                </div>
+                <div class="photo-info">
+                    <h3>Наш каток</h3>
+                    <p>Мне это очень нравилось, мне нравилось смотреть на то как ты сияешь, как ты расцветаешь на нем, я не понимаю если четсно до сих пор, почему я так ломался, может я дкмал что это не для парней, но я понял для себя, что быть хорошим парнем это другое</p>
+                </div>
+            </div>
+        </div>

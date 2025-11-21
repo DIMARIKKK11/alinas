@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для моего солнца</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+            background: linear-gradient(-45deg, #1a6fc4, #23a6d5, #23d5ab, #1a6fc4);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 100px 20px 50px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            animation: fadeIn 1s forwards 0.5s;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid white;
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            animation: fadeIn 1s forwards 1s;
+        }
+
+        .back-btn:hover {
+            background: white;
+            color: #1a6fc4;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .message-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            animation: fadeIn 1s forwards 1.5s;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .message p {
+            margin-bottom: 1.5rem;
+            text-indent: 2rem;
+        }
+
+        .restaurant {
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin-top: 2rem;
+            color: #4e1200;
+            font-style: italic;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .heart {
+            color: #ff6b6b;
+            font-size: 1.2em;
+            margin: 0 5px;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Плавающие фотографии на фоне */
+        .floating-photos {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .floating-photo {
+            position: absolute;
+            width: 180px;
+            height: 120px;
+            border-radius: 10px;
+            opacity: 0.3;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            object-fit: cover;
+            animation: float 40s infinite linear;
+            filter: brightness(0.8) sepia(0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateX(-200px) translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateX(calc(50vw - 100px)) translateY(100px) rotate(90deg);
+            }
+            50% {
+                transform: translateX(calc(100vw + 200px)) translateY(200px) rotate(180deg);
+            }
+            75% {
+                transform: translateX(calc(50vw - 100px)) translateY(300px) rotate(270deg);
+            }
+            100% {
+                transform: translateX(-200px) translateY(0) rotate(360deg);
+            }
+        }
+
+        /* Плавающие элементы как на главной */
+        .floating-elements {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: -2;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: floatElement 20s infinite linear;
+        }
+
+        @keyframes floatElement {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+            }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .container {
+                padding: 80px 15px 30px;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .message-container {
+                padding: 2rem;
+            }
+            
+            .message {
+                font-size: 1rem;
+            }
+            
+            .restaurant {
+                font-size: 1.2rem;
+            }
+            
+            .floating-photo {
+                width: 120px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Плавающие элементы фона -->
+    <div class="floating-elements" id="floatingElements"></div>
+    
+    <!-- Плавающие фотографии на фоне -->
+    <div class="floating-photos" id="floatingPhotos"></div>
+    
+    <!-- Основное содержимое -->
+    <div class="container">
+        <div class="header">
+            <h1>Для моего солнца <span class="heart">☀️</span></h1>
+            <a href="index.html" class="back-btn">Вернуться на главную</a>
+        </div>
+
+        <div class="message-container">
+            <div class="message">
+                <p>Моё солнце, я буду все это говорить и писать только от души, то что идёт из меня. Я очень жалею что так вышло, что я заставлял тебя думать о себе лишнее, ты прекрасная, знай это, я правда очень сильно ценю тебя и люблю, но я понял свою главную ошибку, я никогда не давал тебе возможность побыть особенной правда сиять, показать свою красоту.</p>
+                
+                <p>Я не звал тебя в кафе, рестораны, как раз таки те места где ты можешь показать себя, я почему то просто пытался это избегать, я почему то то думал, что если на тебя смотрят другие, то это ужасно и плохо, но я так подумал и понял, а что тут плохого, ты со мной, ты моя, пусть они мне завидуют от того насколько ты ахуенная.</p>
+                
+                <p>Я понимаю, что мне наверное нет прощения за все время, что ты была со мной, но я правда старался все изменить в лучшую сторону, но всегда не понимал какую я вещь упускаю, я понял. Я не давал тебе просто свое личное пространство, постоянно спрашивал что то, боялся чего то, просто так без причины, но ты же мне никогда не врала, а я все это время искал скрыные смыслы чё то там себе придумывал и выдумывал.</p>
+                
+                <p>Я если честно очень сильно хочу все вернуть, и очень надеюсь, что этот сайт с этим обращение дойдет все таки до тебя, мне правда хочется начать это заново, потому что я наконец то осознал это ебануб главную ошибку, ты не чувствовала себя особенной, ты не чувствовала себя звёздочкой, просто цветы и подарочки, это хорошо, но я упускал выходы в люди, походы в рестораны.</p>
+                
+                <p>Я надеюсь ты приймешь мои извинения и сможешь простить меня, я очень сильно люблю тебя и буду любить дальше.</p>
+                
+                <p class="restaurant">Ну и скажу, то что ты наверное очень долго ждала, я приглашаю тебя в ресторан Вельвет на Бульваре пушкина.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Создание плавающих элементов для фона
+        document.addEventListener('DOMContentLoaded', function() {
+            const floatingContainer = document.getElementById('floatingElements');
+            const floatingPhotos = document.getElementById('floatingPhotos');
+            
+            // Плавающие круги как на главной
+            for (let i = 0; i < 15; i++) {
+                const element = document.createElement('div');
+                element.classList.add('floating-element');
+                
+                const size = Math.random() * 80 + 30;
+                
+                element.style.width = `${size}px`;
+                element.style.height = `${size}px`;
+                element.style.left = `${Math.random() * 100}%`;
+                element.style.animationDuration = `${Math.random() * 20 + 10}s`;
+                element.style.animationDelay = `${Math.random() * 5}s`;
+                
+                floatingContainer.appendChild(element);
+            }
+            
+            // Плавающие фотографии
+            const photoPaths = [
+                'photo_2025-11-21_23-47-33 (4).jpg',
+                'photo_2025-10-13_20-37-05.jpg', 
+                'photo_2025-11-21_23-47-33.jpg',
+                'photo_2025-11-16_20-32-42.jpg',
+                'photo_2025-10-31_16-16-24.jpg',
+                'photos/photo6.jpg'
+            ];
+            
+            // Заглушки для демонстрации
+            const placeholderImages = [
+                'Screenshot',
+                'photo_2025-11-21_23-47-33 (4).jpg',
+                'photo_2025-10-13_20-37-05.jpg',
+                'photo_2025-11-21_23-47-33.jpg',
+                'photo_2025-11-16_20-32-42.jpg',
+                'photo_2025-10-31_16-16-24.jpg'
+            ];
+            
+            for (let i = 0; i < 6; i++) {
+                const photo = document.createElement('img');
+                photo.classList.add('floating-photo');
+                
+                // Используйте photoPaths[i] для своих фотографий
+                photo.src = placeholderImages[i];
+                photo.alt = `Наше фото ${i+1}`;
+                
+                // Случайная позиция по вертикали
+                const topPosition = Math.random() * 70;
+                photo.style.top = `${topPosition}%`;
+                
+                // Разная скорость анимации
+                const duration = 30 + Math.random() * 20;
+                photo.style.animationDuration = `${duration}s`;
+                
+                // Задержка начала анимации
+                const delay = Math.random() * 20;
+                photo.style.animationDelay = `${delay}s`;
+                
+                floatingPhotos.appendChild(photo);
+            }
+        });
+    </script>
+</body>
+</html>
